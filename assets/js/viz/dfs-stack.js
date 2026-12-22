@@ -124,7 +124,7 @@
         ctx.stroke();
 
         ctx.fillStyle = visited[i] || i === current ? P.paper : P.ink;
-        ctx.font = '500 ' + Math.round(r * 0.9) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.round(r * 0.9) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(i), x, y + 0.5);
@@ -133,7 +133,7 @@
       // 스택 영역
       var sx = w * 0.72;
       ctx.fillStyle = P.muted;
-      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.font = '500 11px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('STACK', sx, h * 0.08);
@@ -150,7 +150,7 @@
         ctx.strokeRect(sx + 0.5, by + 0.5, box - 1, box - 1);
 
         ctx.fillStyle = P.paper;
-        ctx.font = '500 ' + Math.round(box * 0.45) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.round(box * 0.45) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(stack[k]), sx + box / 2, by + box / 2 + 0.5);

@@ -95,7 +95,7 @@
         // 범위 라벨
         var label = node.lo + '–' + (node.hi - 1);
         ctx.fillStyle = revealed[i] || i === current ? P.paper : P.muted;
-        ctx.font = '500 ' + Math.max(8, Math.round(r * 0.62)) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.max(8, Math.round(r * 0.62)) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(label, x, y + 0.5);

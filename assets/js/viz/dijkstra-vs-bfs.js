@@ -156,7 +156,7 @@
 
     function drawGrid(ctx, s, ox, oy, gw, gh, label) {
       ctx.fillStyle = P.muted;
-      ctx.font = '11px "Noto Sans KR", sans-serif';
+      ctx.font = '11px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(label, ox, oy - 6);
@@ -178,7 +178,7 @@
           var py = gy + y * cell + gap / 2;
 
           var color = null;
-          if (walls[c]) color = P.ink;
+          if (walls[c]) color = P.neutral;
           else if (c === start || c === goal) color = P.ink;
           else if (s.path && s.path.indexOf(c) !== -1) color = P.coral;
           else if (s.state[c] === 2) color = P.blue;

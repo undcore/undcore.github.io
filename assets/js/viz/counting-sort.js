@@ -89,8 +89,8 @@
     }
 
     function drawStripLabel(ctx, text, x, y) {
-      ctx.fillStyle = P.muted || '#8a8a84';
-      ctx.font = '11px "Noto Sans KR", sans-serif';
+      ctx.fillStyle = P.muted || '#a9bad6';
+      ctx.font = '11px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(text, x, y);
@@ -126,7 +126,7 @@
         ctx.fillRect(x + 1, inputY, cw, cellH);
 
         ctx.fillStyle = P.ink;
-        ctx.font = '500 ' + Math.max(9, Math.round(slot * 0.5)) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.max(9, Math.round(slot * 0.5)) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         if (!consumed[i]) {
@@ -150,14 +150,14 @@
         ctx.fillRect(x + 1.5, countY, cw2, cellH);
 
         ctx.fillStyle = P.ink;
-        ctx.font = '500 ' + Math.max(10, Math.round(slot2 * 0.32)) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.max(10, Math.round(slot2 * 0.32)) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(counts[i]), x + slot2 / 2, countY + cellH / 2 + 0.5);
 
         // 개수 칸 아래에 값(인덱스) 표시
-        ctx.fillStyle = P.muted || '#8a8a84';
-        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillStyle = P.muted || '#a9bad6';
+        ctx.font = '10px "Asta Sans", sans-serif';
         ctx.fillText(String(i), x + slot2 / 2, countY + cellH + h * 0.045);
       }
 
@@ -184,7 +184,7 @@
 
         if (v !== null) {
           ctx.fillStyle = P.ink;
-          ctx.font = '500 ' + Math.max(9, Math.round(slot * 0.5)) + 'px "JetBrains Mono", monospace';
+          ctx.font = '500 ' + Math.max(9, Math.round(slot * 0.5)) + 'px "Asta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(String(v), x + slot / 2, outY + cellH / 2 + 0.5);

@@ -51,7 +51,7 @@
       rows.forEach(function (r, ri) {
         var y0 = ri * rowH;
         ctx.fillStyle = P.muted;
-        ctx.font = '11px "Noto Sans KR", sans-serif';
+        ctx.font = '11px "Asta Sans", sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(r.label, padX, y0 + 13);

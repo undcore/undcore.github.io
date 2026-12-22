@@ -13,32 +13,75 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400..800&display=swap"
       rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <script src="assets/js/main.js" defer></script>
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="assets/js/sky.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-    <header class="site-header"><!-- nav는 assets/js/main.js에서 생성 --></header>
-    <main id="main">
-      <section class="hero section">
-        <p class="eyebrow">Language · Data · Computer Science</p>
-        <h1>Study. Build. Write.</h1>
-        <p class="hero-copy">
-          I study programming languages, databases, and computer science fundamentals.
-        </p>
-        <div class="timeline">
-          <p><span>Mar. 2016 – Jul. 2018</span>Coursework toward B.A. in Philosophy, Hallym University</p>
-          <p><span>Feb. 2021</span>A.A. degree in Business Administration, National Institute for Lifelong Education</p>
-          <p><span>Sep. 2025 – Jul. 2026</span>Coursework in Computer Science, Dongguk University Computer Science Institute</p>
-          <p class="current"><span>Aug. 2026</span>B.S. degree in Computer Science, National Institute for Lifelong Education</p>
-          <p><span>Jul. 2026</span>Blazor Software Project, SKYZ</p>
-          <p class="current"><span>Sep. 2026 – Dec. 2026</span>Non-Degree Coursework in Computer Science, The Catholic University of Korea</p>
-          <!--<p><span>Mar. 2027 –</span>M.S. Student, The Catholic University of Korea</p>-->
+    <a class="skip-link" href="#study">Study 펼치기</a>
+    <header class="bar">
+      <a class="wordmark" href="index.html">undcore</a>
+      <nav class="sections" aria-label="구역">
+        <a href="#study">Study</a>
+        <a href="#build">Build</a>
+        <a href="#write">Write</a>
+      </nav>
+      <a class="mail" href="mailto:chengjuho@naver.com">chengjuho@naver.com</a>
+      <a class="mail" href="mailto:juhocheng@catholic.ac.kr">juhocheng@catholic.ac.kr</a>
+      <a href="https://github.com/undcore" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://rungch.tistory.com" target="_blank" rel="noreferrer">Blog</a>
+    </header>
+    <main class="shelf" id="main">
+      <canvas class="sky" aria-hidden="true"></canvas>
+      <h1 class="visually-hidden">undcore</h1>
+
+      <div class="profile">
+        <p class="statement">I study programming languages, databases, and computer science fundamentals.</p>
+        <div>
+          <h2>Interests</h2>
+          <ul>
+            <li>Database Internals</li>
+            <li>Algorithm</li>
+            <li>Parameterized queries</li>
+          </ul>
         </div>
-        <p class="contact-line">contact : chengjuho@naver.com · juhocheng@catholic.ac.kr</p>
-        <dl class="focus-list">
+        <div class="recent">
+          <h2>Recent</h2>
+          <ol>
+            <li><time>Sep. 2026 – Dec. 2026</time><span>Non-Degree Coursework in Computer Science, The Catholic University of Korea</span></li>
+            <li><time datetime="2026-08">Aug. 2026</time><span>B.S. degree in Computer Science, National Institute for Lifelong Education</span></li>
+            <li><time datetime="2026-07">Jul. 2026</time><span>Blazor Software Project, SKYZ</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <section class="panel study">
+        <h2 class="word"><a href="#study">Study.</a></h2>
+        <p class="lede">학력, 관심사, 다루는 주제</p>
+        <div class="inside">
+          <div class="text">
+            <div class="toggles" hidden>
+              <button class="toggle" type="button" aria-pressed="true" data-show="background">Background</button>
+              <button class="toggle" type="button" aria-pressed="false" data-show="focus">Focus</button>
+            </div>
+            <div id="background">
+              <h3>Background</h3>
+              <ol class="rows">
+              <li><time>Sep. 2026 – Dec. 2026</time><span>Non-Degree Coursework in Computer Science, The Catholic University of Korea</span></li>
+              <li><time datetime="2026-08">Aug. 2026</time><span>B.S. degree in Computer Science, National Institute for Lifelong Education</span></li>
+              <li><time datetime="2026-07">Jul. 2026</time><span>Blazor Software Project, SKYZ</span></li>
+              <li><time>Sep. 2025 – Jul. 2026</time><span>Coursework in Computer Science, Dongguk University Computer Science Institute</span></li>
+              <li><time datetime="2021-02">Feb. 2021</time><span>A.A. degree in Business Administration, National Institute for Lifelong Education</span></li>
+              <li><time>Mar. 2016 – Jul. 2018</time><span>Coursework toward B.A. in Philosophy, Hallym University</span></li>
+        </ol>
+            </div>
+            <div id="focus">
+              <h3>Focus</h3>
+              <dl class="focus-list">
           <div>
             <dt>Interest</dt>
             <dd>Database Internals</dd>
@@ -60,41 +103,140 @@
             <dd>SqlServer</dd>
           </div>
         </dl>
-        <div class="archive-grid">
-          <article>
-            <h2>Language</h2>
-            <p>C · C++ · Java · Python</p>
-            <p>HTML · CSS · JS</p>
-            <p>Visual Basic</p>
-            <p>C# · Blazor</p>
-          </article>
-          <article>
-            <h2>Data</h2>
-            <p>Database</p>
-            <p>Oracle</p>
-            <p>PostgreSQL</p>
-            <p>SQL Server</p>
-          </article>
-          <article>
-            <h2>Computer Science</h2>
-            <p>Algorithm · Data Structure</p>
-            <p>Operating System · Network</p>
-            <p>Security · Computer Architecture</p>
-          </article>
-          <article>
-            <h2>License</h2>
-            <p>정보처리기사</p>
-            <p>네트워크관리사</p>
-            <p>ADSP</p>
-            <p>SQLD</p>
-            <p>AI-POT</p>
-          </article>
+            </div>
+          </div>
+          <dl class="map topics">
+                <div><dt>Language</dt><dd><span>C</span> <span>C++</span> <span>Java</span> <span>Python</span> <span>HTML</span> <span>CSS</span> <span>JS</span> <span>Visual Basic</span> <span>C#</span> <span>Blazor</span></dd></div>
+                <div><dt>Data</dt><dd><span>Database</span> <span>Oracle</span> <span>PostgreSQL</span> <span>SQL Server</span></dd></div>
+                <div><dt>Computer Science</dt><dd><span>Algorithm</span> <span>Data Structure</span> <span>Operating System</span> <span>Network</span> <span>Security</span> <span>Computer Architecture</span></dd></div>
+                <div><dt>License</dt><dd><span>정보처리기사</span> <span>네트워크관리사</span> <span>ADSP</span> <span>SQLD</span> <span>AI-POT</span></dd></div>
+              </dl>
+        </div>
+      </section>
+
+      <section class="panel build">
+        <h2 class="word"><a href="#build">Build.</a></h2>
+        <p class="lede">과제, 실습, 프로젝트</p>
+        <div class="inside">
+          <div class="text">
+            <ol class="works">
+              <li data-id="blazor-webview">
+                <a href="#blazor-webview"><span class="year">2026</span><b>Blazor Web App with Android Web View</b><span class="kind">Blazor Web App</span></a>
+                <div class="detail">
+                  <p>Blazor Web App을 Android WebView 안에 표시하는 최소 Native Shell</p>
+                  <p>WinForms의 업무 화면을 Mobile에서 부분적으로 지원하기 위해 Blazor Web App으로 연결</p>
+                </div>
+              </li>
+              <li data-id="tllgo">
+                <a href="#tllgo"><span class="year">2026</span><b>TLLGO Browser SurvivalGame</b><span class="kind">WebGame</span></a>
+                <div class="detail">
+                  <p>Vue 3 + Vite + Pixi.js 기반 SPA Frontend</p>
+                  <p>ASP.NET Core Backend Web API</p>
+                  <p>Entity Framework Core, SignalR</p>
+                  <p>PostgreSQL, Ubuntu HomeServer</p>
+                </div>
+              </li>
+              <li data-id="portfolio">
+                <a href="#portfolio"><span class="year">2026</span><b>Portfolio</b><span class="kind">Web</span></a>
+                <div class="detail">
+                  <p>프로젝트, 학습 기록, 기술 블로그를 연결하는 정적 포트폴리오 사이트입니다.</p>
+                </div>
+              </li>
+              <li data-id="lotto">
+                <a href="#lotto"><span class="year">2026</span><b>Lotto Number Generator</b><span class="kind">C</span></a>
+                <div class="detail">
+                  <p>1~45 사이의 번호 중 중복 없이 6개를 추첨하는 C 프로그램</p>
+                  <p>배열·함수·선택정렬 알고리즘 등 C 언어의 핵심 개념을 활용</p>
+                  <p>기능별로 함수를 분리하고 모듈화한 구조로 로또 번호 추첨을 구현</p>
+                </div>
+              </li>
+              <li data-id="swing">
+                <a href="#swing"><span class="year">2026</span><b>Swing GUI Application</b><span class="kind">Java</span></a>
+                <div class="detail">
+                  <p>로그인 UI 배치 예제와 연봉 계산기</p>
+                  <p>Java Swing의 컴포넌트와 레이아웃 관리자를 사용해 데스크톱 GUI를 구성</p>
+                  <p>사용자 입력부터 이벤트 처리와 결과 표시까지 이어지는 흐름을 구현</p>
+                </div>
+              </li>
+              <li data-id="line-intersection">
+                <a href="#line-intersection"><span class="year">2025</span><b>Line Intersection Checker</b><span class="kind">C++</span></a>
+                <div class="detail">
+                  <p>2차원 평면에서 수평선과 수직선의 교차 여부를 판별하는 C++ 프로그램</p>
+                  <p>점(Point)과 선분(Line)을 클래스로 표현, 사용자 입력을 통한 수평선/수직선 생성</p>
+                  <p>사용자 입력을 통한 수평선/수직선 생성, 입력값 검증 로직, 두 선분의 교차 여부 판별</p>
+                </div>
+              </li>
+              <li data-id="html-exam">
+                <a href="#html-exam"><span class="year">2025</span><b>HTML Exam</b><span class="kind">Web</span></a>
+                <div class="detail">
+                  <p>HTML5 CSS Javascript로 구현한 학생용 통합 포털(Dashboard) 웹사이트</p>
+                  <p>과제 제출용으로 학생 정보 카드형 메뉴, 개인 시간표·To-do 관리, 자료실, 미니게임 등의 페이지 구성</p>
+                  <p>외부 라이브러리 의존 없이 Vanilla JS로 구현</p>
+                  <p>localstorage를 활용한 Client Side Data 영속화</p>
+                </div>
+              </li>
+              <li data-id="mobile-exam">
+                <a href="#mobile-exam"><span class="year">2025</span><b>Mobile Programming Exam</b><span class="kind">Android</span></a>
+                <div class="detail">
+                  <p>Android의 Activity 생명주기와 Intent 기반 화면 전환, 위젯 이벤트 처리</p>
+                  <p>ViewFlipper를 이용한 이미지 슬라이드 동작을 구현</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <ul class="map picker" aria-hidden="true">
+              <li><a tabindex="-1" href="#blazor-webview">Blazor Web App with Android Web View</a></li>
+              <li><a tabindex="-1" href="#tllgo">TLLGO Browser SurvivalGame</a></li>
+              <li><a tabindex="-1" href="#portfolio">Portfolio</a></li>
+              <li><a tabindex="-1" href="#lotto">Lotto Number Generator</a></li>
+              <li><a tabindex="-1" href="#swing">Swing GUI Application</a></li>
+              <li><a tabindex="-1" href="#line-intersection">Line Intersection Checker</a></li>
+              <li><a tabindex="-1" href="#html-exam">HTML Exam</a></li>
+              <li><a tabindex="-1" href="#mobile-exam">Mobile Programming Exam</a></li>
+            </ul>
+        </div>
+      </section>
+
+      <section class="panel write">
+        <h2 class="word"><a href="#write">Write.</a></h2>
+        <p class="lede">알고리즘 도감과 블로그</p>
+        <div class="inside">
+          <div class="text guide">
+            <h3>&nbsp;</h3>
+            <p class="meta">&nbsp;</p>
+            <div class="toggles" role="group" aria-label="보기" hidden>
+              <button class="toggle" type="button" data-lang="" aria-pressed="true">그림</button>
+              <button class="toggle" type="button" data-lang="c" aria-pressed="false">C</button>
+              <button class="toggle" type="button" data-lang="cpp" aria-pressed="false">C++</button>
+              <button class="toggle" type="button" data-lang="csharp" aria-pressed="false">C#</button>
+              <button class="toggle" type="button" data-lang="python" aria-pressed="false">Python</button>
+              <button class="toggle" type="button" data-lang="java" aria-pressed="false">Java</button>
+            </div>
+            <canvas aria-hidden="true"></canvas>
+            <pre class="code" tabindex="0" hidden><code></code></pre>
+            <p class="more">
+              <a href="pages/algorithm.html">도감 전체</a>
+              <a href="https://rungch.tistory.com" target="_blank" rel="noreferrer">블로그</a>
+            </p>
+          </div>
+          <ul class="map guide-list">
+            <li><a href="pages/algorithm.html#insertion-sort" data-note="정렬된 앞부분에 새 원소를 하나씩 끼워 넣는다"><b>Insertion Sort</b><span>삽입 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#bfs-pathfinding" data-note="시작점에서 물결처럼 퍼지며 탐색해 최단 경로를 찾는다"><b>Breadth-First Search</b><span>너비 우선 탐색</span></a></li>
+            <li><a href="pages/algorithm.html#binary-search" data-note="정렬된 배열에서 탐색 범위를 매번 절반으로 줄인다"><b>Binary Search</b><span>이진 탐색</span></a></li>
+            <li><a href="pages/algorithm.html#selection-sort" data-note="남은 구간에서 최솟값을 골라 앞으로 보낸다"><b>Selection Sort</b><span>선택 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#linear-search" data-note="처음부터 끝까지 하나씩 순서대로 비교한다"><b>Linear Search</b><span>선형 탐색</span></a></li>
+            <li><a href="pages/algorithm.html#bubble-sort" data-note="인접한 두 원소를 비교·교환하며 큰 값을 뒤로 띄운다"><b>Bubble Sort</b><span>버블 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#dfs-graph" data-note="갈 수 있는 곳까지 깊이 내려간 뒤 되돌아오며 탐색한다"><b>Depth-First Search</b><span>깊이 우선 탐색</span></a></li>
+            <li><a href="pages/algorithm.html#merge-sort" data-note="절반으로 나누고, 정렬된 두 부분을 합치며 올라온다"><b>Merge Sort</b><span>병합 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#quick-sort" data-note="피벗을 기준으로 작은 값과 큰 값을 나누며 내려간다"><b>Quick Sort</b><span>퀵 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#dijkstra" data-note="가중치가 있는 그래프에서 누적 비용이 가장 작은 경로를 찾는다"><b>Dijkstra</b><span>다익스트라</span></a></li>
+            <li><a href="pages/algorithm.html#two-pointers" data-note="정렬된 배열의 양 끝에서 좁혀 오며 합이 맞는 쌍을 찾는다"><b>Two Pointers</b><span>투 포인터</span></a></li>
+            <li><a href="pages/algorithm.html#sliding-window" data-note="창문을 한 칸씩 밀며 새 값만 더하고 빠진 값만 뺀다"><b>Sliding Window</b><span>슬라이딩 윈도우</span></a></li>
+            <li><a href="pages/algorithm.html#heap-sort" data-note="최대 힙을 만들고, 루트의 최댓값을 하나씩 뽑아 뒤부터 채운다"><b>Heap Sort</b><span>힙 정렬</span></a></li>
+            <li><a href="pages/algorithm.html#counting-sort" data-note="값의 개수를 세고 누적 합으로 위치를 정해 한 번에 배치한다"><b>Counting Sort</b><span>계수 정렬</span></a></li>
+          </ul>
         </div>
       </section>
     </main>
-    <footer>
-      <p>© <span id="year">2026</span> undcore</p>
-      <p>HTML, CSS &amp; JavaScript</p>
-    </footer>
   </body>
 </html>

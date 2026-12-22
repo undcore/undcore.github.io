@@ -47,7 +47,7 @@
       // 현재 합 / 목표 표시
       var sum = found ? target : lo < hi ? lo + 1 + (hi + 1) : 0;
       ctx.fillStyle = P.muted;
-      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.font = '500 12px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('sum = ' + sum, padX, padTop * 0.45);

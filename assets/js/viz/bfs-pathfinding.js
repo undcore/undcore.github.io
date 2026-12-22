@@ -141,7 +141,7 @@
           var py = oy + y * cell + gap / 2;
 
           var color = null;
-          if (walls[c]) color = P.ink;
+          if (walls[c]) color = P.neutral;
           else if (c === start || c === goal) color = P.ink;
           else if (phase === 'path' && path.indexOf(c) !== -1 && path.indexOf(c) < pathIndex) color = P.coral;
           else if (state[c] === 2) color = P.blue;

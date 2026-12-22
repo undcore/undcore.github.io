@@ -50,7 +50,7 @@
       var i, x;
 
       ctx.fillStyle = P.muted;
-      ctx.font = '11px "Noto Sans KR", sans-serif';
+      ctx.font = '11px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('입력', padX, inY - h * 0.045);
@@ -71,7 +71,7 @@
 
         if (!moved) {
           ctx.fillStyle = P.ink;
-          ctx.font = '500 ' + Math.max(12, Math.round(slot * 0.3)) + 'px "JetBrains Mono", monospace';
+          ctx.font = '500 ' + Math.max(12, Math.round(slot * 0.3)) + 'px "Asta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(input[i].v + input[i].tag, x + slot / 2, inY + cellH / 2 + 0.5);
@@ -93,7 +93,7 @@
           ctx.fillRect(x + 2, outY, slot - 4, cellH);
 
           ctx.fillStyle = P.ink;
-          ctx.font = '500 ' + Math.max(12, Math.round(slot * 0.3)) + 'px "JetBrains Mono", monospace';
+          ctx.font = '500 ' + Math.max(12, Math.round(slot * 0.3)) + 'px "Asta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(cell.v + cell.tag, x + slot / 2, outY + cellH / 2 + 0.5);

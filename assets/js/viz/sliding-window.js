@@ -57,7 +57,7 @@
 
       // 현재 합 / 최대 합 표시
       ctx.fillStyle = P.muted;
-      ctx.font = '500 12px "JetBrains Mono", monospace';
+      ctx.font = '500 12px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('sum = ' + sum, padX, padTop * 0.45);

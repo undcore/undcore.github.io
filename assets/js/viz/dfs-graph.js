@@ -147,7 +147,7 @@
 
         // 노드 번호
         ctx.fillStyle = visited[i] || i === current ? P.paper : P.ink;
-        ctx.font = '500 ' + Math.round(r * 0.9) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.round(r * 0.9) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(i), x, y + 0.5);

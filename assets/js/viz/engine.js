@@ -8,15 +8,15 @@
   'use strict';
 
   var Palette = {
-    paper: '#f7f7f3',
-    ink: '#171717',
-    muted: '#717171',
-    line: '#deded9',
-    sage: '#79ac90',
-    blue: '#7da2c9',
-    amber: '#e3c88f',
-    coral: '#e07a52',
-    neutral: '#c9c9c2'
+    paper: '#101a30',
+    ink: '#f7f5ef',
+    muted: '#a9bad6',
+    line: '#4a5b7c',
+    sage: '#6fbf9f',
+    blue: '#a5c8ee',
+    amber: '#e6c67c',
+    coral: '#f0a070',
+    neutral: '#5a6c90'
   };
 
   var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

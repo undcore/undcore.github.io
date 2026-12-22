@@ -16,80 +16,6 @@
 
   /* ---------- 구문 하이라이팅 (외부 라이브러리 없이 경량 토크나이저) ---------- */
 
-  var HIGHLIGHT_PATTERNS = {
-    cpp: [
-      { cls: 'com', src: '\\/\\/[^\\n]*' },
-      { cls: 'str', src: '"(?:[^"\\\\]|\\\\.)*"' },
-      { cls: 'kw', src: '\\b(?:void|int|char|long|bool|return|if|else|while|for|const|auto|break|continue|size_t)\\b' },
-      { cls: 'type', src: '\\b(?:std|vector|queue|string|Grid)\\b' },
-      { cls: 'num', src: '\\b\\d+(?:\\.\\d+)?\\b' },
-      { cls: 'fn', src: '[A-Za-z_]\\w*(?=\\()' }
-    ],
-    c: [
-      { cls: 'com', src: '\\/\\/[^\\n]*' },
-      { cls: 'str', src: '"(?:[^"\\\\]|\\\\.)*"' },
-      { cls: 'kw', src: '\\b(?:void|int|char|long|return|if|else|while|for|const|break|continue|sizeof|typedef|struct|static|unsigned)\\b' },
-      { cls: 'type', src: '\\b(?:size_t)\\b' },
-      { cls: 'num', src: '\\b\\d+(?:\\.\\d+)?\\b' },
-      { cls: 'fn', src: '[A-Za-z_]\\w*(?=\\()' }
-    ],
-    csharp: [
-      { cls: 'com', src: '\\/\\/[^\\n]*' },
-      { cls: 'str', src: '"(?:[^"\\\\]|\\\\.)*"' },
-      { cls: 'kw', src: '\\b(?:void|int|bool|return|if|else|while|for|foreach|in|var|break|continue|static|public|private|new|true|false|null)\\b' },
-      { cls: 'type', src: '\\b(?:List|Queue|Dictionary|Array|Math|Console|String|Enumerable|Grid)\\b' },
-      { cls: 'num', src: '\\b\\d+(?:\\.\\d+)?\\b' },
-      { cls: 'fn', src: '[A-Za-z_]\\w*(?=\\()' }
-    ],
-    python: [
-      { cls: 'com', src: '#[^\\n]*' },
-      { cls: 'str', src: "'(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\"" },
-      { cls: 'kw', src: '\\b(?:def|return|if|elif|else|while|for|in|not|and|or|import|from|break|continue|pass|None|True|False)\\b' },
-      { cls: 'type', src: '\\b(?:list|dict|set|tuple|int|str|deque)\\b' },
-      { cls: 'num', src: '\\b\\d+(?:\\.\\d+)?\\b' },
-      { cls: 'fn', src: '[A-Za-z_]\\w*(?=\\()' }
-    ],
-    java: [
-      { cls: 'com', src: '\\/\\/[^\\n]*' },
-      { cls: 'str', src: '"(?:[^"\\\\]|\\\\.)*"' },
-      { cls: 'kw', src: '\\b(?:void|int|boolean|return|if|else|while|for|break|continue|static|public|private|new|true|false|null|final)\\b' },
-      { cls: 'type', src: '\\b(?:Arrays|Collections|ArrayDeque|Queue|List|ArrayList|IntStream|String|Integer|Grid)\\b' },
-      { cls: 'num', src: '\\b\\d+(?:\\.\\d+)?\\b' },
-      { cls: 'fn', src: '[A-Za-z_]\\w*(?=\\()' }
-    ]
-  };
-
-  function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function highlightCode(source, lang) {
-    var patterns = HIGHLIGHT_PATTERNS[lang] || [];
-    var re = new RegExp(
-      patterns
-        .map(function (p) {
-          return '(' + p.src + ')';
-        })
-        .join('|'),
-      'g'
-    );
-    var out = '';
-    var last = 0;
-    var m;
-    while ((m = re.exec(source)) !== null) {
-      out += escapeHtml(source.slice(last, m.index));
-      for (var k = 0; k < patterns.length; k++) {
-        if (m[k + 1] !== undefined) {
-          out += '<span class="tok-' + patterns[k].cls + '">' + escapeHtml(m[0]) + '</span>';
-          break;
-        }
-      }
-      last = m.index + m[0].length;
-    }
-    out += escapeHtml(source.slice(last));
-    return out;
-  }
-
   function renderCode(lang) {
     if (!currentEntry) return;
     currentLang = lang;
@@ -98,7 +24,7 @@
       lang
     );
     document.querySelectorAll('.fg-code-tabs button').forEach(function (b) {
-      b.classList.toggle('active', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
   }
 
@@ -133,13 +59,14 @@
         ref.el.style.display = category === 'all' || ref.category === category ? '' : 'none';
       });
       tabs.querySelectorAll('button').forEach(function (b) {
-        b.classList.toggle('active', b.dataset.category === category);
+        b.setAttribute('aria-pressed', String(b.dataset.category === category));
       });
     }
 
     ['all'].concat(categories).forEach(function (category) {
       var btn = document.createElement('button');
       btn.type = 'button';
+      btn.className = 'toggle';
       btn.dataset.category = category;
       btn.textContent = category === 'all' ? 'All' : category;
       btn.addEventListener('click', function () {
@@ -163,33 +90,14 @@
 
   function buildCards() {
     VIZ_CATALOG.forEach(function (entry) {
-      var card = document.createElement('article');
+      var card = document.createElement('a');
       card.className = 'fg-card';
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', entry.title + ' 상세 보기');
+      card.href = '#' + entry.id;
       card.innerHTML =
-        '<div class="fg-card-head">' +
-        '<span class="fg-no" style="color:' + entry.color + '">No. ' + entry.no + '</span>' +
-        '<span class="fg-cat">' + entry.category + '</span>' +
-        '</div>' +
         '<div class="fg-card-canvas"><canvas aria-hidden="true"></canvas></div>' +
-        '<div class="fg-card-body">' +
         '<h2>' + entry.title + '</h2>' +
         '<p class="fg-ko">' + entry.ko + '</p>' +
-        '<span class="fg-badge" style="color:' + entry.color + ';border-color:' + entry.color + '">' + complexityText(entry) + '</span>' +
-        '</div>';
-
-      function open() {
-        location.hash = entry.id;
-      }
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
-      });
+        '<p class="fg-cost">' + complexityText(entry) + '</p>';
 
       grid.appendChild(card);
       cardRefs.push({ el: card, category: entry.category });
@@ -201,36 +109,33 @@
   /* ---------- 상세 뷰 ---------- */
 
   function openDetail(entry) {
-    document.getElementById('fg-detail-no').textContent = 'No. ' + entry.no;
-    document.getElementById('fg-detail-no').style.color = entry.color;
     document.getElementById('fg-detail-cat').textContent = entry.category;
     document.getElementById('fg-detail-title').textContent = entry.title;
     document.getElementById('fg-detail-ko').textContent = entry.ko;
-
-    var badge = document.getElementById('fg-detail-bigo');
-    badge.textContent = complexityText(entry);
-    badge.style.color = entry.color;
-
     document.getElementById('fg-detail-note').textContent = entry.note;
+    document.title = entry.title + ' | undcore';
 
-    var tags = document.getElementById('fg-detail-tags');
-    tags.innerHTML = '';
-    entry.tags.forEach(function (tag) {
-      var chip = document.createElement('span');
-      chip.className = 'fg-chip';
-      chip.textContent = tag;
-      tags.appendChild(chip);
-    });
+    var facts = [['최적', entry.best || entry.complexity], ['최악', entry.worst || entry.complexity]];
+    if (entry.tags.length) facts.push(['성질', entry.tags.join(', ')]);
+    document.getElementById('fg-detail-facts').innerHTML = facts
+      .map(function (fact) {
+        return '<div><dt>' + fact[0] + '</dt><dd>' + fact[1] + '</dd></div>';
+      })
+      .join('');
 
     currentEntry = entry;
     renderCode(currentLang);
 
     indexView.hidden = true;
     detailView.hidden = false;
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('fg-detail-title').focus({ preventScroll: true });
 
     var canvas = document.getElementById('fg-detail-canvas');
     detailController = VizEngine.mount(canvas, entry.id);
+    speedButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.speed === '1'));
+    });
     syncPlayButton();
 
     // 보조 캔버스 (extras)
@@ -241,7 +146,7 @@
       var card = document.createElement('div');
       card.className = 'fg-extra';
       card.innerHTML =
-        '<p class="fg-extra-title">' + extra.title + '</p>' +
+        '<h2 class="fg-extra-title">' + extra.title + '</h2>' +
         '<div class="fg-extra-canvas"><canvas></canvas></div>' +
         '<p class="fg-extra-cap">' + extra.caption + '</p>';
       extrasBox.appendChild(card);
@@ -251,6 +156,9 @@
   }
 
   function closeDetail() {
+    var closing = currentEntry;
+    currentEntry = null;
+    document.title = 'Algorithm | undcore';
     if (detailController) {
       detailController.destroy();
       detailController = null;
@@ -261,6 +169,12 @@
     extraControllers = [];
     detailView.hidden = true;
     indexView.hidden = false;
+    // 보고 있던 표본의 자리로 돌아간다
+    if (closing) {
+      var card = grid.querySelector('a[href="#' + closing.id + '"]');
+      card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      card.focus({ preventScroll: true });
+    }
   }
 
   /* ---------- 컨트롤 ---------- */
@@ -277,7 +191,7 @@
 
   function syncPlayButton() {
     if (!detailController) return;
-    playButton.textContent = detailController.isPlaying() ? '⏸ 일시정지' : '▶ 재생';
+    playButton.textContent = detailController.isPlaying() ? '일시정지' : '재생';
   }
 
   playButton.addEventListener('click', function () {
@@ -298,13 +212,9 @@
       if (!detailController) return;
       detailController.setSpeed(parseFloat(btn.dataset.speed));
       speedButtons.forEach(function (b) {
-        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
     });
-  });
-
-  document.getElementById('fg-back').addEventListener('click', function () {
-    location.hash = '';
   });
 
   /* ---------- 라우팅 ---------- */
@@ -314,6 +224,9 @@
     var entry = id && entryById(id);
     if (entry) {
       if (detailController) detailController.destroy();
+      extraControllers.forEach(function (ctrl) {
+        ctrl.destroy();
+      });
       openDetail(entry);
     } else {
       closeDetail();

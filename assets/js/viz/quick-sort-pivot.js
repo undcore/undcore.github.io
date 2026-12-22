@@ -104,7 +104,7 @@
     function drawRow(ctx, w, r, y0, rowH, label) {
       var padX = w * 0.04;
       ctx.fillStyle = P.muted;
-      ctx.font = '11px "Noto Sans KR", sans-serif';
+      ctx.font = '11px "Asta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(label, padX, y0 + 13);

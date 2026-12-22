@@ -181,7 +181,7 @@
         }
 
         ctx.fillStyle = P.ink;
-        ctx.font = '500 ' + Math.round(r * 0.85) + 'px "JetBrains Mono", monospace';
+        ctx.font = '500 ' + Math.round(r * 0.85) + 'px "Asta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(values[n]), c.x, c.y + 0.5);

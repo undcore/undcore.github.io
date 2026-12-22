@@ -1,487 +1,170 @@
-/* algorithm.css — 알고리즘 도감 페이지 전용 스타일 */
-
-@font-face {
-  font-family: 'D2Coding';
-  src: url('../fonts/D2Coding.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'D2Coding';
-  src: url('../fonts/D2Coding-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --fg-sage: #8fb8a0;
-  --fg-blue: #a9bcd0;
-  --fg-amber: #e3c88f;
-  --fg-coral: #dfa392;
-  --fg-neutral: #c9c9c2;
-  --fg-card: #fcfcf9;
-  --fg-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-}
-
-/* ---------- 인덱스 그리드 ---------- */
+/* algorithm.css — 알고리즘 도감 전용 */
 
 .fg-tabs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
+  margin-bottom: var(--s4);
 }
-
-.fg-tabs button {
-  border: 1px solid var(--line);
-  background: none;
-  font: inherit;
-  font-size: 0.8rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  cursor: pointer;
-  color: var(--muted);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.fg-tabs button:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.fg-tabs button.active {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
 .fg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.6rem;
-  margin-top: 1.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s6) var(--s5);
 }
-
 .fg-card {
-  border: 1px solid var(--line);
-  background: var(--fg-card);
-  cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
+  display: block;
+  text-decoration: none;
 }
-
-.fg-card:hover,
-.fg-card:focus-visible {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-  outline: none;
-}
-
-.fg-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 0.9rem 1.1rem 0.7rem;
-}
-
-.fg-no {
-  font-family: var(--fg-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.fg-cat {
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.fg-card-canvas {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.fg-card-canvas canvas {
+.fg-card canvas,
+.fg-stage canvas,
+.fg-extra canvas {
   display: block;
   width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color 140ms ease;
+}
+.fg-card canvas {
   aspect-ratio: 4 / 3;
 }
-
-.fg-card-body {
-  padding: 1rem 1.1rem 1.2rem;
+.fg-card h2 {
+  margin-top: var(--s3);
+  font-size: 1.125rem;
 }
-
-.fg-card-body h2 {
+.fg-card p {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--ink-soft);
 }
 
-.fg-ko {
-  margin: 0.15rem 0 0.8rem;
-  font-size: 0.84rem;
-  color: var(--muted);
+.fg-detail {
+  padding-top: var(--s5);
 }
-
-.fg-badge {
-  display: inline-block;
-  font-family: var(--fg-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.15rem 0.55rem;
-  border: 1px solid;
-  border-radius: 999px;
-}
-
-/* ---------- 상세 뷰 ---------- */
-
 .fg-back {
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.84rem;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 0;
-  margin-bottom: 1.6rem;
-  transition: color 0.2s;
+  display: inline-block;
+  padding: var(--s2) 0;
 }
-
-.fg-back:hover {
-  color: var(--ink);
-}
-
 .fg-detail-head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 1.2rem;
-  margin-bottom: 2rem;
+  margin: var(--s4) 0 var(--s6);
 }
-
-.fg-detail-head .fg-no {
-  font-size: 0.85rem;
-}
-
-.fg-detail-head .fg-cat {
-  font-size: 0.75rem;
-}
-
 .fg-detail-head h1 {
-  margin: 0;
-  font-size: 1.7rem;
-  font-weight: 600;
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
   letter-spacing: -0.03em;
-  width: 100%;
 }
-
-.fg-detail-head .fg-ko {
-  margin: 0;
+.fg-detail-head h1:focus {
+  outline: none;
 }
-
+.fg-detail-head p {
+  margin: var(--s2) 0 0;
+  color: var(--ink-soft);
+}
 .fg-detail-main {
   display: grid;
-  grid-template-columns: minmax(240px, 340px) 1fr minmax(170px, 210px);
-  gap: 2.2rem;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--s6);
   align-items: start;
 }
-
-/* 코드 블록 (C++ / Python 탭) */
-.fg-code-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.6rem;
-}
-
-.fg-code-head .fg-code-label {
-  margin: 0;
-}
-
-.fg-code-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 0.3rem;
-}
-
-.fg-code-tabs button {
-  border: 1px solid var(--line);
-  background: none;
-  font-family: var(--fg-mono);
-  font-size: 0.72rem;
-  padding: 0.22rem 0.6rem;
-  cursor: pointer;
-  color: var(--muted);
-  margin-left: -1px;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.fg-code-tabs button:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.fg-code-tabs button.active {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.fg-code {
-  margin: 0;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid #1c1c1a;
-  border-radius: 4px;
-  background: #1c1c1a;
-  font-size: 0.78rem;
-  line-height: 1.8;
-  overflow-x: auto;
-  white-space: pre;
-  color: #ecece4;
-}
-
-/* 브라우저 기본 code { font-family: monospace }를 덮어 안쪽까지 D2Coding 적용 */
-.fg-code,
-.fg-code code {
-  font-family: 'D2Coding', var(--fg-mono);
-}
-
-/* 구문 하이라이팅 토큰 색상 (다크 코드 블록용) */
-.tok-kw {
-  color: #569cd6;
-}
-
-.tok-type {
-  color: #4ec9b0;
-}
-
-.tok-str {
-  color: #ce9178;
-}
-
-.tok-com {
-  color: #6a9955;
-}
-
-.tok-num {
-  color: #b5cea8;
-}
-
-.tok-fn {
-  color: #dcdcaa;
-}
-
-.fg-code-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 0.6rem;
-}
-
-/* 캔버스 스테이지 */
-.fg-stage {
-  min-width: 0;
-}
-
-.fg-stage-canvas {
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.fg-stage-canvas canvas {
-  display: block;
-  width: 100%;
+.fg-stage canvas {
   aspect-ratio: 16 / 10;
 }
-
 .fg-controls {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
   flex-wrap: wrap;
+  gap: 0 var(--s5);
+  margin-top: var(--s2);
 }
-
-.fg-controls button {
-  border: 1px solid var(--line);
-  background: none;
-  font: inherit;
-  font-size: 0.8rem;
-  padding: 0.4rem 0.85rem;
-  cursor: pointer;
+.fg-controls > .toggle {
   color: var(--ink);
-  transition: border-color 0.2s;
 }
-
-.fg-controls button:hover {
-  border-color: var(--ink);
-}
-
 .fg-speed {
-  display: flex;
-  gap: 0;
   margin-left: auto;
 }
-
-.fg-speed button {
-  border-radius: 0;
-  margin-left: -1px;
+.fg-side {
+  grid-column: 1;
 }
-
-.fg-speed button.active {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+.fg-note {
+  max-width: 40ch;
+  margin: 0 0 var(--s5);
+  font-size: 1.1875rem;
 }
-
-/* 사이드 정보 */
-.fg-side .fg-bigo {
-  font-family: var(--fg-mono);
-  font-size: 1.9rem;
-  font-weight: 500;
-  margin: 0 0 0.3rem;
+.fg-facts {
+  margin: 0;
 }
-
-.fg-side .fg-note {
-  font-size: 0.86rem;
-  color: var(--muted);
-  margin: 0 0 1.1rem;
+.fg-facts div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
 }
-
-.fg-chip {
-  display: inline-block;
-  font-size: 0.72rem;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-  margin: 0 0.35rem 0.35rem 0;
+.fg-facts dt {
+  color: var(--ink-soft);
 }
-
-.fg-side-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 0.6rem;
+.fg-facts dd {
+  margin: 0;
 }
-
-/* ---------- 보조 캔버스 (extras) ---------- */
-
+.fg-code-box {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+.fg-code {
+  margin: var(--s2) 0 0;
+  padding: var(--s5);
+  overflow-x: auto;
+  background: var(--wash);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.fg-code code {
+  font-family: 'D2Coding', Consolas, Menlo, monospace;
+}
 .fg-extras {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.6rem;
-  margin-top: 2.4rem;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--s6);
 }
-
 .fg-extras:empty {
   display: none;
 }
-
 .fg-extra {
-  border: 1px solid var(--line);
-  background: var(--fg-card);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--s2) var(--s6);
 }
-
-.fg-extra-title {
-  margin: 0;
-  padding: 0.8rem 1rem 0.6rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
 .fg-extra-canvas {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  grid-row: 1 / span 2;
 }
-
-.fg-extra-canvas canvas {
-  display: block;
-  width: 100%;
+.fg-extra canvas {
   aspect-ratio: 16 / 9;
 }
-
-.fg-extra-cap {
-  margin: 0;
-  padding: 0.7rem 1rem 0.9rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.6;
+.fg-extra h2 {
+  font-size: 1.125rem;
 }
-
-/* ---------- 반응형 ---------- */
-
-@media (max-width: 960px) {
-  .fg-detail-main {
-    grid-template-columns: 1fr;
+.fg-extra p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fg-card:hover canvas {
+    border-color: var(--ink);
   }
-
+}
+@media (max-width: 860px) {
+  .fg-detail-main,
+  .fg-extra {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .fg-side,
+  .fg-code-box,
+  .fg-extra-canvas {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .fg-speed {
     margin-left: 0;
-  }
-}
-
-@media (max-width: 560px) {
-  /* 탭 — 인스타 필터 칩처럼 가로 스크롤 */
-  .fg-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 1.6rem -1.25rem 0;
-    padding: 0 1.25rem 0.4rem;
-    scrollbar-width: none;
-  }
-
-  .fg-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .fg-tabs button {
-    flex: 0 0 auto;
-  }
-
-  /* 피드 — 인스타처럼 화면 전체 폭의 세로 피드 */
-  .fg-grid {
-    grid-template-columns: 1fr;
-    gap: 2.8rem;
-    margin: 1.6rem -1.25rem 0;
-  }
-
-  .fg-card {
-    border-left: 0;
-    border-right: 0;
-  }
-
-  .fg-card:hover,
-  .fg-card:focus-visible {
-    transform: none;
-  }
-
-  .fg-card-canvas canvas {
-    aspect-ratio: 1 / 1;
-  }
-
-  .fg-card-head {
-    padding: 0.7rem 1.25rem 0.6rem;
-  }
-
-  .fg-card-body {
-    padding: 0.9rem 1.25rem 1.1rem;
-  }
-
-  /* 상세 — 정사각에 가깝게 키워 조작 공간 확보 */
-  .fg-stage-canvas canvas {
-    aspect-ratio: 4 / 3;
   }
 }
