@@ -55,3 +55,7 @@
 4. 키보드로 열면 애니메이션 없이 바로 바뀐다. 판의 움직임은 `transform`과 `opacity`만 쓴다.
 5. hover는 마우스가 있는 기기에서만 적용한다. `transition: all`과 `ease-in`은 금지.
 6. `prefers-reduced-motion`에서는 하늘과 판이 움직이지 않는다. 재생 버튼이 없는 도감 캔버스는 기존 결정대로 재생한다.
+
+## 배포
+
+- Cloudflare가 CSS와 JS를 4시간 보관한다. 이 파일들을 고치면 HTML의 `?v=` 날짜를 모두 새 값으로 바꿔야 바로 반영된다.

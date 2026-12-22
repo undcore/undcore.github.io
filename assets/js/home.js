@@ -7,6 +7,8 @@
 (function () {
   'use strict';
 
+  // HTML이 붙인 버전(?v=)을 나중에 불러오는 파일에도 그대로 쓴다
+  var version = new URL(document.currentScript.src).search;
   var shelf = document.querySelector('.shelf');
   var panels = Array.from(shelf.querySelectorAll('.panel'));
   var profile = shelf.querySelector('.profile');
@@ -373,7 +375,7 @@
     if (!loaded[src]) {
       loaded[src] = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = 'assets/js/viz/' + src + '.js';
+        script.src = 'assets/js/viz/' + src + '.js' + version;
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
